@@ -1,0 +1,41 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const ts = require('typescript')
+const Module = require('node:module')
+const root = fs.mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'haberry-test-'))
+const load = Module._load
+Module._load = function (name, parent, ...rest) {
+  if (name === 'electron') return {app:{getPath:()=>root}}
+  if (name.endsWith('.sql?raw')) return fs.readFileSync(require('node:path').resolve(require('node:path').dirname(parent.filename), name.slice(0,-4)), 'utf8')
+  return load.call(this, name, parent, ...rest)
+}
+require.extensions['.ts'] = (mod,file) => mod._compile(require('esbuild').transformSync(fs.readFileSync(file,'utf8'),{loader:'ts',format:'cjs'}).code,file)
+const db = require('../src/main/db').getDb()
+const {recordSale} = require('../src/main/services/sales')
+const {recordReturn} = require('../src/main/services/returns')
+db.exec(`INSERT INTO users(name,pin_hash,pin_salt,role_id,created_at) VALUES('Test','x','y',1,'now');
+INSERT INTO accounts(name,kind,opening_date,created_at) VALUES('Cash','cash','today','now');
+INSERT INTO products(name,qty,created_at) VALUES('Tea',1,'now');`)
+const line = {product_id:1,name:'Tea',qty:1,unit_price:8000,original_price:10000,discount:0}
+const bill = {lines:[line],payments:[{account_id:1,amount:8000}],bill_discount:0,round_off:0}
+const check = (qty,cash,n) => {
+  assert.equal(db.prepare('SELECT qty FROM products').get().qty,qty)
+  assert.equal(db.prepare('SELECT current_balance FROM accounts').get().current_balance,cash)
+  assert.equal(db.prepare('SELECT count(*) n FROM invoices').get().n,n)
+}
+assert.throws(()=>recordSale({...bill,lines:[line,line],payments:[{account_id:1,amount:16000}]},1),/insufficient stock/)
+check(1,0,0)
+assert.throws(()=>recordSale({...bill,payments:[{account_id:1,amount:50}]},1),/match/)
+check(1,0,0)
+const sale = recordSale(bill,1)
+check(0,8000,1)
+const ret = {invoice_id:sale.invoice_id,lines:[{invoice_item_id:1,qty:1}],account_id:1}
+assert.throws(()=>recordReturn({...ret,lines:ret.lines.concat(ret.lines)},1),/Duplicate/)
+assert.equal(recordReturn(ret,1).refunded,8000)
+assert.throws(()=>recordReturn(ret,1),/only 0/)
+check(1,0,1)
+assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok')
+db.close()
+fs.rmSync(root,{recursive:true})
+console.log('Retail transaction checks passed')
+

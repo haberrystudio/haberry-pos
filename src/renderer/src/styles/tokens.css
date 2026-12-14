@@ -1,0 +1,69 @@
+/* Design tokens — see docs/08-design-system.md.
+   One light theme, deliberately. A counter under tube lights needs one
+   high-contrast surface that reads the same at 9am and 9pm. */
+
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --navy-900: #0f172a;
+  --navy-700: #334155;
+  --slate-500: #64748b;
+  --blue-700: #0369a1;
+  --blue-50: #e0f2fe;
+  /* The canvas is deliberately deeper than the cards. At #f8fafc against white
+     the cards had almost no edge and the whole app read as unfinished — the
+     separation has to come from the ground, not from heavier borders. */
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #dde5ee;
+  --border-strong: #c9d5e3;
+  --ink: #0b1220;
+
+  --green-600: #059669;
+  --green-50: #ecfdf5;
+  --red-600: #dc2626;
+  --red-50: #fef2f2;
+  --amber-500: #f59e0b;
+  --amber-50: #fffbeb;
+
+  /* Space — 4px base */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+
+  /* Shape */
+  --r-control: 10px;
+  --r-card: 14px;
+
+  /* Elevation — two steps only. Shadows separate layers, they don't decorate. */
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 2px 8px rgb(11 18 32 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(11 18 32 / 0.06), 0 8px 20px rgb(11 18 32 / 0.10);
+  --shadow-modal: 0 16px 48px rgb(11 18 32 / 0.24);
+
+  /* Motion */
+  --t-fast: 150ms;
+  --t-base: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Minimum touch target — above the 44px standard. This is a fast counter. */
+  --tap: 56px;
+
+  /* Layout */
+  --rail: 248px;
+  --topbar: 68px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

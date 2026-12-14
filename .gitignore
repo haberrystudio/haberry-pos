@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# build output
+out/
+out-service/
+dist/
+release/
+release-service/
+*.tsbuildinfo
+
+# secrets - never commit
+licensing/private.pem
+git token
+*.pem
+.env
+.env.*
+
+# local tooling
+.claude/
+scripts/shots/
+
+# logs and os files
+*.log
+.DS_Store
+Thumbs.db
+
+# marketing assets
+marketing/

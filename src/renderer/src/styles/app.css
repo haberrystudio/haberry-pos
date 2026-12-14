@@ -1,0 +1,1109 @@
+/* Shared component styles. Every interactive element clears --tap (56px). */
+
+.screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 72px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: 0 var(--s-6);
+  background: var(--navy-900);
+  color: #fff;
+}
+.topbar h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+.topbar .spacer { flex: 1; }
+.topbar .who {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s-8);
+}
+.body-narrow {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* --- Tiles: the home screen vocabulary. Icon + word, never icon alone. --- */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s-4);
+}
+
+.tile {
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.tile:hover:not(:disabled) {
+  border-color: var(--blue-700);
+  box-shadow: 0 4px 12px rgb(3 105 161 / 0.12);
+}
+/* Scale only — never a size change that would shift neighbouring tiles. */
+.tile:active:not(:disabled) { transform: scale(0.985); }
+.tile:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.tile-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-control);
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+.tile-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.tile-value {
+  font-size: 14px;
+  color: var(--slate-500);
+  font-variant-numeric: tabular-nums;
+}
+.tile-soon {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--slate-500);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* --- Buttons --- */
+.btn {
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-6);
+  border-radius: var(--r-control);
+  border: 1px solid transparent;
+  font-size: 17px;
+  font-weight: 600;
+  transition: background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary { background: var(--blue-700); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #0284c7; }
+
+.btn-confirm { background: var(--green-600); color: #fff; }
+.btn-confirm:hover:not(:disabled) { background: #047857; }
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--navy-900);
+  border-color: var(--border);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--bg); }
+
+/* --- Fields --- */
+.field { display: flex; flex-direction: column; gap: var(--s-2); }
+.field > label { font-size: 14px; font-weight: 500; color: var(--navy-700); }
+.field input {
+  min-height: var(--tap);
+  padding: 0 var(--s-4);
+  font: inherit;
+  font-size: 18px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+}
+.field input:focus { border-color: var(--blue-700); }
+.field input.money {
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: right;
+}
+.field .hint { font-size: 13px; color: var(--slate-500); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--s-6);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+.row:last-child { border-bottom: none; }
+
+.badge-kind {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--navy-700);
+  background: var(--bg);
+}
+
+/* --- Numeric keypad: PIN entry and amounts --- */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-3);
+  width: 300px;
+}
+.numpad button {
+  height: 72px;
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  color: var(--ink);
+  transition: background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.numpad button:hover { background: var(--blue-50); }
+.numpad button:active { transform: scale(0.96); }
+
+.pin-dots {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: center;
+  min-height: 24px;
+}
+.pin-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--navy-700);
+}
+.pin-dot.filled { background: var(--navy-900); }
+
+.error-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  background: var(--red-50);
+  border: 1px solid var(--red-600);
+  border-radius: var(--r-control);
+  color: var(--red-600);
+  font-weight: 500;
+}
+
+.steps { display: flex; gap: var(--s-2); align-items: center; }
+.step-dot {
+  height: 6px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--border);
+}
+.step-dot.done { background: var(--blue-700); }
+
+.stack { display: flex; flex-direction: column; gap: var(--s-4); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--s-8); }
+.actions { display: flex; gap: var(--s-3); justify-content: flex-end; }
+
+/* --- Modals --- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(2 6 23 / 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: var(--s-6);
+}
+.modal {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-modal);
+  padding: var(--s-6);
+  /* Never wider or taller than the window, whatever inline width is set. */
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+/* The confirm and cancel buttons stay put while the fields above them scroll.
+   A dialog whose action buttons scroll out of view reads as broken. */
+.modal .actions {
+  position: sticky;
+  bottom: calc(var(--s-6) * -1);
+  margin-top: auto;
+  padding: var(--s-4) 0;
+  background: var(--surface);
+  box-shadow: 0 -8px 12px -8px rgb(2 6 23 / 0.15);
+}
+
+/* Same rule for full screens that end in an action bar, like setup. */
+.body-narrow > .actions {
+  position: sticky;
+  bottom: 0;
+  padding: var(--s-4) 0;
+  background: var(--bg);
+  box-shadow: 0 -8px 12px -8px rgb(2 6 23 / 0.12);
+}
+
+/* --- Billing counter: three zones that never move --- */
+.counter {
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  gap: var(--s-4);
+  height: 100%;
+  min-height: 0;
+}
+.counter-left,
+.counter-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--s-3);
+}
+.counter-right {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--s-4);
+}
+
+.scan-input {
+  min-height: var(--tap);
+  width: 100%;
+  padding: 0 var(--s-4);
+  font: inherit;
+  font-size: 18px;
+  border: 2px solid var(--blue-700);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+
+.product-grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--s-3);
+  align-content: start;
+  padding-bottom: var(--s-4);
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  min-height: 108px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  transition: border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.product-card:hover { border-color: var(--blue-700); }
+.product-card:active { transform: scale(0.98); }
+.product-card .pname { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.product-card .pprice {
+  display: block;
+  margin-top: auto;
+  font-weight: 700;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.product-card .pqty { font-size: 13px; color: var(--slate-500); font-variant-numeric: tabular-nums; }
+.product-card .pqty.out { color: var(--red-600); font-weight: 600; }
+
+.bill-lines {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+.bill-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-2);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.bill-line .lname { font-weight: 600; }
+.bill-line .lmeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.qty-btn:hover { background: var(--blue-50); }
+.price-input {
+  width: 110px;
+  height: 40px;
+  padding: 0 var(--s-2);
+  text-align: right;
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+}
+.price-input.negotiated { border-color: var(--amber-500); background: var(--amber-50); }
+
+.total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--s-3);
+  border-top: 2px solid var(--navy-900);
+}
+.empty-bill {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--slate-500);
+  text-align: center;
+  gap: var(--s-2);
+}
+
+.label-preview {
+  display: inline-block;
+  border: 1px dashed var(--border);
+  background: #fff;
+  padding: 2px;
+}
+
+.print-area { display: none; }
+
+@media print {
+  /* Only the labels reach the paper. The app itself is screen furniture. */
+  #root { display: none !important; }
+  .print-area { display: block !important; }
+  .label-sticker { page-break-after: always; }
+  .label-sticker:last-child { page-break-after: auto; }
+}
+
+/* --- Compact form pieces, so dialogs fit the window --- */
+
+/* Grid and flex children need this or a long value pushes the column wider
+   than its track and the right edge clips. */
+.field,
+.field input,
+.money-grid > *,
+.modal .row > * {
+  min-width: 0;
+}
+.field input { width: 100%; }
+
+.money-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.chip {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--s-4);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy-900);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.chip:hover { background: var(--blue-50); }
+.chip.on {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #fff;
+}
+.chip.dashed { border-style: dashed; color: var(--navy-700); }
+
+/* --- The take / give instruction, the most-read thing on the screen --- */
+.instruction { gap: var(--s-4); }
+.ins-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+.ins-row .label { width: 96px; flex: none; }
+.ins-row .money-lg { margin-left: auto; text-align: right; }
+.ins-icon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-control);
+}
+.ins-icon.in { background: var(--green-50); color: var(--green-600); }
+.ins-icon.out { background: var(--red-50); color: var(--red-600); }
+
+/* The receipt sets its own page size, overriding the label size when printing. */
+@media print {
+  .receipt { page-break-after: auto; }
+}
+
+.customer-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--s-3);
+  margin-bottom: var(--s-2);
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-control);
+  color: var(--navy-700);
+  font-size: 16px;
+}
+.customer-strip:hover { border-color: var(--blue-700); background: var(--blue-50); }
+
+/* --- Payment method selector: one tap, cash already chosen --- */
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--s-3);
+}
+.pay-option {
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy-900);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--r-card);
+  transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
+}
+.pay-option:hover { border-color: var(--blue-700); }
+.pay-option.on {
+  border-color: var(--blue-700);
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+.pay-option.dashed { border-style: dashed; }
+
+.link-btn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: var(--s-2) 0;
+  color: var(--blue-700);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  min-height: 44px;
+}
+
+.count-badge {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--blue-700);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Stat tiles and status pills --- */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-4);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+
+.pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill.ok { background: var(--green-50); color: var(--green-600); }
+.pill.warn { background: var(--amber-50); color: #b45309; }
+.pill.bad { background: var(--red-50); color: var(--red-600); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: var(--s-4);
+  align-items: start;
+}
+
+/* Tile tones. Colour carries meaning here, and the icon carries it too. */
+.tile-icon.tone-blue { background: var(--blue-50); color: var(--blue-700); }
+.tile-icon.tone-green { background: var(--green-50); color: var(--green-600); }
+.tile-icon.tone-red { background: var(--red-50); color: var(--red-600); }
+.tile-icon.tone-amber { background: var(--amber-50); color: #b45309; }
+.tile-icon.tone-slate { background: var(--muted, #e8ecf1); color: var(--navy-700); }
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  margin-bottom: var(--s-3);
+}
+
+.today-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-6);
+  background: var(--navy-900);
+  color: #fff;
+  border-radius: var(--r-card);
+}
+.today-bar .t-item { display: flex; flex-direction: column; gap: 2px; }
+.today-bar .t-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.today-bar .t-value {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-12) var(--s-6);
+  color: var(--slate-500);
+  text-align: center;
+}
+
+/* --- Payroll table: numbers in columns, so they can be compared at a glance --- */
+.pay-table { display: flex; flex-direction: column; }
+.pt-head,
+.pt-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.1fr 1.2fr 1.2fr 1fr 48px;
+  gap: var(--s-3);
+  align-items: center;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.pt-head {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  border-bottom-width: 2px;
+}
+.pt-head > *:not(:first-child),
+.pt-row > .num { text-align: right; }
+.pt-row .num { font-variant-numeric: tabular-nums; }
+
+/* The user chip doubles as the way out — always in the same corner. */
+.who-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-control);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  transition: background var(--t-fast) var(--ease-out);
+}
+.who-btn:hover { background: rgb(255 255 255 / 0.14); }
+.who-btn .who-role {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   Application shell: fixed rail, fixed header, scrolling content.
+   ========================================================================== */
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  height: 100%;
+  background: var(--bg);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  background: var(--navy-900);
+  color: #fff;
+  min-height: 0;
+}
+.rail-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  height: var(--topbar);
+  padding: 0 var(--s-4);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  flex: none;
+}
+.rail-logo {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--blue-700);
+  color: #fff;
+}
+.rail-shop {
+  font-size: 16px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-scroll { flex: 1; overflow-y: auto; padding: var(--s-3) var(--s-2); min-height: 0; }
+.rail-group { margin-bottom: var(--s-4); }
+.rail-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: var(--s-2) var(--s-3);
+}
+.rail-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 46px;
+  padding: 0 var(--s-3);
+  border: none;
+  border-radius: var(--r-control);
+  background: none;
+  color: #cbd5e1;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.rail-item:hover { background: rgb(255 255 255 / 0.07); color: #fff; }
+.rail-item.on { background: rgb(3 105 161 / 0.22); color: #fff; font-weight: 600; }
+/* The active marker is a shape as well as a colour, so it reads without
+   relying on hue alone. */
+.rail-item.on::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: #38bdf8;
+}
+
+.rail-user {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: none;
+  margin: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--r-control);
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+  text-align: left;
+  transition: background var(--t-fast) var(--ease-out);
+}
+.rail-user:hover { background: rgb(255 255 255 / 0.12); }
+.rail-avatar {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+.rail-user-text { flex: 1; min-width: 0; }
+.rail-user-name { display: block; font-size: 14px; font-weight: 600; }
+.rail-user-role { display: block; font-size: 12px; color: #94a3b8; }
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: var(--topbar);
+  flex: none;
+  padding: 0 var(--s-6);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.page-head h1 { margin: 0; font-size: 20px; font-weight: 700; }
+.page-head .sub { font-size: 13px; color: var(--slate-500); }
+.page-head .grow { flex: 1; }
+.page-body { flex: 1; overflow-y: auto; padding: var(--s-6); min-height: 0; }
+.page-body.flush { overflow: hidden; padding: var(--s-4); }
+
+/* Cards get real edges now that the canvas sits behind them. */
+.card { border-radius: var(--r-card); }
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  margin-bottom: var(--s-1);
+  border-bottom: 1px solid var(--border);
+}
+.card-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.card-head .grow { flex: 1; }
+
+/* KPI cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--s-4);
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5, 20px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+.kpi-top { display: flex; align-items: center; gap: var(--s-2); }
+.kpi-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+}
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+.kpi-value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.kpi-note { font-size: 13px; color: var(--slate-500); }
+
+/* Quick actions */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-4);
+}
+.quick {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 84px;
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: box-shadow var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+.quick:hover { border-color: var(--blue-700); box-shadow: var(--shadow-raised); }
+.quick:active { transform: scale(0.99); }
+.quick-icon { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 12px; }
+.quick-title { font-size: 17px; font-weight: 700; display: block; }
+.quick-sub { font-size: 13px; color: var(--slate-500); }
+
+/* Data table */
+.dt { width: 100%; border-collapse: collapse; }
+.dt th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  padding: 0 var(--s-3) var(--s-3);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+.dt td {
+  padding: var(--s-3);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.dt tr:last-child td { border-bottom: none; }
+.dt .num { text-align: right; font-variant-numeric: tabular-nums; }
+.dt tbody tr:hover { background: var(--surface-2); }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+.toolbar-search {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 460px;
+  height: 48px;
+  padding: 0 var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  color: var(--slate-500);
+}
+.toolbar-search:focus-within { border-color: var(--blue-700); }
+.toolbar-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+/* A handset is a single tracked unit, not a quantity — the card says so. */
+.product-card.is-handset {
+  border-color: var(--blue-700);
+  background: linear-gradient(180deg, var(--blue-50) 0%, var(--surface) 60%);
+}
+.product-card.is-handset .pqty {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--blue-700);
+}
+
+/* --- Full screen: the counter takes the whole window --- */
+.shell.immersive {
+  grid-template-columns: 1fr;
+}
+.shell.immersive .rail,
+.shell.immersive .page-head {
+  display: none;
+}
+.shell.immersive .page-body {
+  padding: var(--s-3);
+}
+
+.exit-full {
+  position: fixed;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+  color: var(--navy-700);
+  font-size: 14px;
+  font-weight: 600;
+  /* Sits over the bill panel, so it stays faint until wanted. */
+  opacity: 0.55;
+  transition: opacity var(--t-fast) var(--ease-out);
+}
+.exit-full:hover { opacity: 1; }
+.exit-full kbd {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+/* Out of stock: dimmed and struck through, so it reads as unavailable before
+   it is tapped rather than only after. */
+.product-card.is-out { opacity: 0.55; border-style: dashed; }
+.product-card.is-out .pname { text-decoration: line-through; }
+.product-card.is-out .pprice { color: var(--slate-500); }
+
+/* The negotiation floor on a product card. Amber because it is a limit, not a
+   price — and it must never be mistaken for the one being charged. */
+.product-card .pmin {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #b45309;
+  font-variant-numeric: tabular-nums;
+}
+.product-card.is-out .pmin { color: var(--slate-500); }
+
+/* The floor price beside the line's price box. Turns red the moment the typed
+   price goes under it, before the PIN prompt appears. */
+.line-min {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b45309;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.line-min.under { color: var(--red-600); }
+
+/* A dialog opened from inside another dialog — the customer picker over the
+   payment screen, the PIN prompt over a line edit. Without this it renders
+   behind whatever opened it, which reads as nothing happening at all. */
+.scrim.on-top { z-index: 120; }
+
+/* Print preview: paper on a desk, at its real width. */
+.paper-frame {
+  /* Tall enough for a full A4 sheet at a glance, and it scrolls rather than
+     cropping when the job is longer. */
+  max-height: 68vh;
+  overflow: auto;
+  padding: var(--s-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  display: flex;
+  justify-content: center;
+}
+.paper {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 2px 10px rgb(11 18 32 / 0.18);
+  padding: 2mm 3mm;
+}
+/* The preview copy is on screen, so it must not inherit the hidden rule that
+   keeps the real print copy out of sight. */
+.paper .receipt,
+.paper .label-sticker { display: block; }
+
+/* Sheets shown in the preview: paper edges visible, cell outlines faint, so a
+   part-used sheet can be lined up against the real thing. */
+.labels-inline { display: flex; flex-direction: column; gap: var(--s-4); align-items: center; }
+.labels-inline .label-sticker { outline: 1px dashed #cbd5e1; }
+.labels-inline > .label-sticker { background: #fff; }
+
+/* --- Installment collection queue -----------------------------------------
+   One row per customer, arranged left to right the way the job is done: who,
+   how far along, when it is due, what to do about it. */
+.plan-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(140px, 1fr) minmax(150px, auto) auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+.plan-card.late { border-left-color: var(--red-600); }
+.plan-who { display: flex; align-items: center; gap: var(--s-3); min-width: 0; }
+.plan-name { font-size: 17px; font-weight: 700; }
+.plan-progress { display: flex; flex-direction: column; gap: 6px; }
+.plan-progress .bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.plan-progress .bar span { display: block; height: 100%; background: var(--green-600); border-radius: 999px; }
+.plan-when { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+.plan-do { display: flex; gap: var(--s-2); }
+
+.count-badge.tone-bad { background: var(--red-600); }
+.count-badge.tone-warn { background: var(--amber-500); color: #422006; }
+.count-badge.tone-ok { background: var(--slate-500); }

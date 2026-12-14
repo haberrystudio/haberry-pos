@@ -1,0 +1,72 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* Type scale. Money is the largest thing on any screen, always tabular. */
+.money-xl,
+.money-lg,
+.money-md {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.01em;
+}
+.money-xl { font-size: 48px; font-weight: 700; line-height: 1.1; }
+.money-lg { font-size: 32px; font-weight: 700; line-height: 1.15; }
+.money-md { font-size: 24px; font-weight: 600; line-height: 1.2; }
+
+.title { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--slate-500);
+}
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 16px;
+}
+
+/* Focus is always visible — a cashier navigating by keyboard must never
+   lose their place. */
+:focus-visible {
+  outline: 3px solid var(--blue-700);
+  outline-offset: 2px;
+  border-radius: var(--r-control);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}

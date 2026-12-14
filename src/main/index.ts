@@ -1,0 +1,82 @@
+import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { join } from 'node:path'
+import { existsSync } from 'node:fs'
+import { getDb, closeDb } from './db'
+import { registerIpc } from './ipc'
+import { backfillInternalCodes } from './services/catalog'
+import { ensureDefaultFeeRules } from './services/money'
+import { refreshPromisesAndRatings } from './services/credit'
+import { autoBackup } from './services/reports'
+
+/** The icon is baked into the bundle when packaged; in dev it has to be set. */
+function devIconPath(): string | undefined {
+  if (app.isPackaged) return undefined
+  const candidates = [join(__dirname, '../../build/icon.png'), join(process.cwd(), 'build/icon.png')]
+  return candidates.find((p) => existsSync(p))
+}
+
+function createWindow(): void {
+  const icon = devIconPath()
+  const win = new BrowserWindow({
+    width: 1440,
+    height: 900,
+    minWidth: 1100,
+    minHeight: 700,
+    show: false,
+    backgroundColor: '#F8FAFC',
+    title: 'Haberry POS',
+    ...(icon ? { icon } : {}),
+    webPreferences: {
+      preload: join(__dirname, '../preload/index.js'),
+      sandbox: false,
+      contextIsolation: true,
+      nodeIntegration: false
+    }
+  })
+
+  win.on('ready-to-show', () => win.show())
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    shell.openExternal(url)
+    return { action: 'deny' }
+  })
+
+  const devUrl = process.env['ELECTRON_RENDERER_URL']
+  if (devUrl) win.loadURL(devUrl)
+  else win.loadFile(join(__dirname, '../renderer/index.html'))
+}
+
+/**
+ * Full screen for the counter. Hiding the app's own chrome is only half of it —
+ * the OS title bar and menu bar take a strip too, and on a small shop monitor
+ * that strip is a row of products.
+ */
+ipcMain.handle('window:fullscreen', (e, on: boolean) => {
+  const win = BrowserWindow.fromWebContents(e.sender)
+  if (!win) return false
+  win.setFullScreen(on)
+  return win.isFullScreen()
+})
+
+app.whenReady().then(() => {
+  const devIcon = devIconPath()
+  if (devIcon && process.platform === 'darwin') app.dock?.setIcon(devIcon)
+
+  getDb()
+  backfillInternalCodes()
+  ensureDefaultFeeRules()
+  // A promise whose date has passed unpaid is broken; ratings follow from that.
+  refreshPromisesAndRatings()
+  autoBackup()
+  registerIpc()
+  createWindow()
+
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow()
+  })
+})
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit()
+})
+
+app.on('will-quit', closeDb)
