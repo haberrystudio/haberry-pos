@@ -44,6 +44,17 @@ if(fs.existsSync('licensing/private.pem')) {
   assert.equal(licensing.inspect(issue('0123456789ABCDEF')).ok,false)
   assert.equal(licensing.activate(issue(licensing.machineId())).state,'licensed')
 }
+const {privateKey}=require('node:crypto').generateKeyPairSync('ed25519')
+fs.writeFileSync(require('node:path').join(root,'private.pem'),privateKey.export({type:'pkcs8',format:'pem'}))
+const vendor=(...args)=>require('node:child_process').execFileSync(process.execPath,['scripts/vendor.mjs',...args],{
+ env:{...process.env,HABERRY_VENDOR_DIR:root},encoding:'utf8',stdio:'pipe'}).trim()
+const renew=ref=>vendor('issue','Retail','0123456789ABCDEF','professional','12',ref)
+const first=renew('A')
+assert.equal(vendor('reprint','A'),first)
+assert.throws(()=>renew('A'))
+const expiry=t=>Date.parse(JSON.parse(Buffer.from(t.split('.')[1],'base64url')).expires)
+assert.ok(expiry(renew('B'))-expiry(first)>=365*86400000)
+assert.ok(vendor('list').includes('Retail'))
 db.close()
 fs.rmSync(root,{recursive:true})
 console.log('Retail transaction checks passed')

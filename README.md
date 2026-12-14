@@ -15,3 +15,15 @@ The first launch starts a local 14-day trial. For a private vendor build generat
 ## Scope
 
 Pilot only. Single till and whole units. Credit refunds are blocked pending settlement support. No Indian GST invoice engine, central subscription service, online payments, managed updates, scale interface or multi-till synchronisation. No service console. Test printers, scans, restoration and end-of-day balances before deployment.
+
+## Vendor operations
+
+Run only on the trusted vendor PC. Keep licensing/private.pem and licensing/subscriptions.db backed up securely together. Never distribute them with a shop installer. For repeat sales use this ledger instead of the standalone signer. Verify payment separately first. Plan names are recorded for administration and do not enforce feature limits.
+
+    node scripts/vendor.mjs issue "Demo Shop" 0123456789ABCDEF professional 12 PAYMENT-001
+    node scripts/vendor.mjs list
+    node scripts/vendor.mjs reprint PAYMENT-001
+
+Use a fresh payment reference for each confirmed renewal. Reissuing to the same shop and device extends the later of today and its current expiration. A duplicate reference fails. The ledger does not sync, revoke offline keys or process payments.
+
+After building, node scripts/smoke.cjs exercises setup, login and opening New Sale in a temporary Windows profile. Set POS_EXE to the unpacked Windows executable to test packaging.

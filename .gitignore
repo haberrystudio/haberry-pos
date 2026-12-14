@@ -27,3 +27,9 @@ Thumbs.db
 
 # marketing assets
 marketing/
+
+licensing/
+*.db
+*.db-*
+*.sqlite
+
