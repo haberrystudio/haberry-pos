@@ -6,9 +6,9 @@
   "author": "Haberry POS",
   "private": true,
   "scripts": {
-    "dev": "electron-vite dev",
+    "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
-    "start": "electron-vite preview",
+    "start": "electron --disable-gpu --in-process-gpu .",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "dist:mac": "npm run build && electron-builder --mac",
     "dist:win": "npm run build && electron-builder --win",

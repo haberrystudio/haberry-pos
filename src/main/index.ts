@@ -1,6 +1,6 @@
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'node:path'
-import { existsSync } from 'node:fs'
+import { existsSync, mkdirSync, watch } from 'node:fs'
 import { getDb, closeDb } from './db'
 import { registerIpc } from './ipc'
 import { backfillInternalCodes } from './services/catalog'
@@ -13,6 +13,14 @@ function devIconPath(): string | undefined {
   if (app.isPackaged) return undefined
   const candidates = [join(__dirname, '../../build/icon.png'), join(process.cwd(), 'build/icon.png')]
   return candidates.find((p) => existsSync(p))
+}
+
+const development = !app.isPackaged && process.env.HABERRY_DEV === '1'
+if (development) {
+  const dir = join(app.getAppPath(), '.haberry-dev')
+  mkdirSync(dir, { recursive: true })
+  app.setPath('userData', dir)
+  console.log('Haberry POS development profile', dir)
 }
 
 function createWindow(): void {
@@ -40,9 +48,19 @@ function createWindow(): void {
     return { action: 'deny' }
   })
 
-  const devUrl = process.env['ELECTRON_RENDERER_URL']
-  if (!app.isPackaged && devUrl) win.loadURL(devUrl)
-  else win.loadFile(join(__dirname, '../renderer/index.html'))
+  const page = join(__dirname, '../renderer/index.html')
+  void win.loadFile(page)
+  if (development) {
+    let timer: ReturnType<typeof setTimeout>
+    const watcher = watch(join(__dirname, '../renderer'), (_, name) => {
+      if (name !== 'index.html') return
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        if (!win.isDestroyed() && existsSync(page)) win.webContents.reload()
+      }, 350)
+    })
+    win.once('closed', () => { clearTimeout(timer); watcher.close() })
+  }
 }
 
 /**
@@ -80,3 +98,4 @@ app.on('window-all-closed', () => {
 })
 
 app.on('will-quit', closeDb)
+

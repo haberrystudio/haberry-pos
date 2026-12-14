@@ -70,7 +70,7 @@ public class HaberryRaw {
   }
 }
 "@
-[HaberryRaw]::Send($env:DUKAAN_PRINTER, $env:DUKAAN_FILE)
+[HaberryRaw]::Send($env:HABERRY_PRINTER, $env:HABERRY_FILE)
 `
 
 /** libusb through ctypes. Development only; the shops run Windows. */
@@ -87,8 +87,8 @@ class H(ctypes.Structure): pass
 lib.libusb_open_device_with_vid_pid.restype = ctypes.POINTER(H)
 lib.libusb_open_device_with_vid_pid.argtypes = [ctypes.c_void_p, ctypes.c_uint16, ctypes.c_uint16]
 
-data = open(os.environ["DUKAAN_FILE"], "rb").read()
-vid, pid = int(os.environ["DUKAAN_VID"], 16), int(os.environ["DUKAAN_PID"], 16)
+data = open(os.environ["HABERRY_FILE"], "rb").read()
+vid, pid = int(os.environ["HABERRY_VID"], 16), int(os.environ["HABERRY_PID"], 16)
 
 if lib.libusb_init(None) < 0: sys.exit("could not start libusb")
 h = lib.libusb_open_device_with_vid_pid(None, vid, pid)
@@ -133,14 +133,14 @@ export async function sendRaw(deviceName: string, bytes: Buffer): Promise<void> 
       await run(
         'powershell.exe',
         ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', POWERSHELL],
-        { DUKAAN_PRINTER: deviceName, DUKAAN_FILE: file }
+        { HABERRY_PRINTER: deviceName, HABERRY_FILE: file }
       )
     } else if (process.platform === 'darwin') {
       await run('python3', ['-c', PYTHON], {
-        DUKAAN_FILE: file,
+        HABERRY_FILE: file,
         // The chipset in the common 80 mm clones, the Black Copper included.
-        DUKAAN_VID: process.env.DUKAAN_VID ?? '0416',
-        DUKAAN_PID: process.env.DUKAAN_PID ?? '5011'
+        HABERRY_VID: process.env.HABERRY_VID ?? '0416',
+        HABERRY_PID: process.env.HABERRY_PID ?? '5011'
       })
     } else {
       throw new Error('Direct printing is only supported on Windows and macOS.')

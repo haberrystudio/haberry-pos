@@ -33,3 +33,4 @@ licensing/
 *.db-*
 *.sqlite
 
+.haberry-dev/
