@@ -18,6 +18,7 @@ export function Setup({ onDone }: { onDone: () => void }): JSX.Element {
   const [step, setStep] = useState(0)
   const [error, setError] = useState('')
 
+  const [profile,setProfile] = useState('general')
   const [shopName, setShopName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
@@ -28,8 +29,8 @@ export function Setup({ onDone }: { onDone: () => void }): JSX.Element {
 
   const [accounts, setAccounts] = useState<DraftAccount[]>([
     { name: 'Cash Drawer', kind: 'cash', amount: '', is_default_cash: true },
-    { name: 'EasyPaisa', kind: 'wallet', amount: '' },
-    { name: 'JazzCash', kind: 'wallet', amount: '' }
+    { name: 'UPI', kind: 'wallet', amount: '' },
+    { name: 'Card', kind: 'wallet', amount: '' }
   ])
 
   const setAccount = (i: number, patch: Partial<DraftAccount>): void =>
@@ -54,6 +55,7 @@ export function Setup({ onDone }: { onDone: () => void }): JSX.Element {
             is_default_cash: !!a.is_default_cash
           }))
       })
+      localStorage.setItem('haberry.profile',profile)
       onDone()
     } catch (e) {
       setError((e as Error).message)
@@ -81,6 +83,14 @@ export function Setup({ onDone }: { onDone: () => void }): JSX.Element {
             <div className="card stack">
               <span className="title">Shop Details</span>
               <div className="field">
+                <label htmlFor="profile">Shop type</label>
+                <select id="profile" value={profile} onChange={e=>setProfile(e.target.value)}>
+                  <option value="general">General retail</option>
+                  <option value="grocery">Grocery - packaged goods</option>
+                  <option value="fashion">Clothing and footwear</option>
+                  <option value="hardware">Hardware and supplies</option>
+                  <option value="mobile">Mobile phones and accessories</option>
+                </select>
                 <label htmlFor="shop">Shop Name</label>
                 <input id="shop" value={shopName} onChange={(e) => setShopName(e.target.value)} autoFocus />
                 <span className="hint">This prints on every bill.</span>
@@ -137,8 +147,7 @@ export function Setup({ onDone }: { onDone: () => void }): JSX.Element {
             <div className="card stack">
               <span className="title">Opening Balances</span>
               <span className="hint">
-                Sirf aaj — iske baad software khud hisaab rakhega. Mobile load ka balance yahan nahi aata,
-                wo provider ke paas rehta hai.
+                Enter opening balances once. Sales and payments update them automatically.
               </span>
 
               {accounts.map((a, i) => (

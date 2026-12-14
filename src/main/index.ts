@@ -36,12 +36,12 @@ function createWindow(): void {
 
   win.on('ready-to-show', () => win.show())
   win.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url)
+    if (url.startsWith('https://')) void shell.openExternal(url)
     return { action: 'deny' }
   })
 
   const devUrl = process.env['ELECTRON_RENDERER_URL']
-  if (devUrl) win.loadURL(devUrl)
+  if (!app.isPackaged && devUrl) win.loadURL(devUrl)
   else win.loadFile(join(__dirname, '../renderer/index.html'))
 }
 

@@ -99,7 +99,8 @@ export function Sidebar({
 
       <div className="rail-scroll">
         {NAV.map((g) => {
-          const items = g.items.filter((i) => owner || !i.ownerOnly)
+          const items = g.items.filter((i) => (owner || !i.ownerOnly) &&
+            (localStorage.getItem('haberry.profile') === 'mobile' || !['handsets','money'].includes(i.route)))
           if (items.length === 0) return null
           return (
             <div className="rail-group" key={g.title}>

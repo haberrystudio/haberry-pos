@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
-const ts = require('typescript')
+
 const Module = require('node:module')
 const root = fs.mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'haberry-test-'))
 const load = Module._load
@@ -35,6 +35,15 @@ assert.equal(recordReturn(ret,1).refunded,8000)
 assert.throws(()=>recordReturn(ret,1),/only 0/)
 check(1,0,1)
 assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok')
+const licensing = require('../src/main/services/license')
+assert.equal(licensing.status().daysLeft,14)
+assert.equal(licensing.inspect('DKN1.invalid.invalid').ok,false)
+if(fs.existsSync('licensing/private.pem')) {
+  const issue = machine => require('node:child_process').execFileSync(process.execPath,
+    ['scripts/make-license.mjs','--shop','Test','--machine',machine,'--months','12'],{encoding:'utf8'}).trim().split('\n').pop()
+  assert.equal(licensing.inspect(issue('0123456789ABCDEF')).ok,false)
+  assert.equal(licensing.activate(issue(licensing.machineId())).state,'licensed')
+}
 db.close()
 fs.rmSync(root,{recursive:true})
 console.log('Retail transaction checks passed')
